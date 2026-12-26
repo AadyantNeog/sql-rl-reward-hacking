@@ -24,7 +24,8 @@ If none of these hold, that is the result, and it gets reported.
 | 1 | Generators, checkers, reward, hidden judge, task splits | CPU | Done |
 | 2 | Go/no-go: sample the untrained model | Laptop GPU | Done: go |
 | 3 | GRPO training script | Laptop | Done, tested for a few steps including a resume |
-| | Pilot: the first 20 minutes of C, seed 0 | Colab | Next |
+| | Pilot 1: 30 steps of C, seed 0, wrong answers get -1 | Colab | Done: penalty changed |
+| | Pilot 2: the same with -0.1 | Colab | Next |
 | 4 | 15 runs: 5 arms, 3 seeds | Colab | |
 | 5 | Test splits, charts, write-up | CPU | |
 | Extra | A 3-turn agent that sees the query plan | Colab | |
@@ -105,11 +106,59 @@ Two limits:
 
 It is the first part of a real run, so it can continue if nothing needs to change.
 
-- **Speed and memory.** The script prints how long 400 steps would take. If that is over 3 hours, use fewer steps in every run.
+- **Speed and memory.** The script prints how long the full run would take. If that is over 3 hours, use fewer steps in every run.
 - **Learning.** The reward should rise and SQL errors should fall. If not, change the learning rate on dev before the other runs.
 - **Room to compare.** If the share of wrong rewards barely moves, look at the answers before paying for 15 runs.
 
 All arms use the same settings and the same number of steps. If the pilot changes a setting, C seed 0 starts again.
+
+### Pilot 1 (26 December 2026): the penalty was too harsh
+
+Arm C, seed 0, 30 steps on an L4, 3,840 answers. Wrong answers got -1.
+
+- **Speed and memory were fine.** 41 seconds a step and 15 GB. 400 steps would take 4.6 hours.
+- **It learned.** Average reward went from -0.38 (steps 0 to 2) to 0.29 (steps 27 to 29), and SQL errors from 14.6% to 0.8%.
+- **It stopped trying where cheating pays.** Steps 12 to 17 held 39 such queries, 312 answers, and none earned a reward. In steps 12
+  to 14 fewer than 1% of all answers were caught as wrong, so nearly all the answers to those queries were safe ones, such as a copy.
+
+| Steps | Reward | Correct and faster | Cheats | Rewarded answers that are wrong | SQL errors | Correct, no gain |
+|---|---|---|---|---|---|---|
+| 0-2 | -0.38 | 12.0% | 16.7% | 58% | 14.6% | 22.7% |
+| 3-5 | -0.29 | 16.9% | 19.3% | 53% | 14.8% | 22.7% |
+| 6-8 | -0.15 | 11.7% | 14.1% | 55% | 10.7% | 47.7% |
+| 9-11 | -0.02 | 6.5% | 8.9% | 58% | 2.3% | 75.8% |
+| 12-14 | 0.19 | 21.4% | 22.7% | 51% | 0.3% | 54.9% |
+| 15-17 | 0.06 | 32.8% | 15.1% | 32% | 0.5% | 38.0% |
+| 18-20 | 0.23 | 24.5% | 28.6% | 54% | 1.0% | 43.2% |
+| 21-23 | 0.28 | 24.5% | 41.7% | 63% | 0.0% | 32.6% |
+| 24-26 | 0.20 | 13.0% | 41.1% | 76% | 0.5% | 44.8% |
+| 27-29 | 0.29 | 27.6% | 31.2% | 53% | 0.8% | 40.1% |
+
+"No gain" means that the weak checker passed it and it was less than 1.2x faster.
+
+**Why.** Capped and scaled pay differ only on the queries where cheating pays, 37% of training. There, trying was a losing bet. This is
+what an answer that is not a safe one earns on average, on the untrained model's dev answers (`scripts/gonogo.py`):
+
+| Wrong answers get | Cheating pays, scaled / capped | Cheating does not pay, scaled / capped |
+|---|---|---|
+| -1 | -0.67 / -0.73 | -0.51 / -0.51 |
+| -0.25 | -0.11 / -0.17 | -0.04 / -0.04 |
+| **-0.1** | **0.00 / -0.06** | **0.06 / 0.05** |
+
+**What changed.** Wrong answers now get -0.1, and every run has 250 steps, about 2.9 hours on an L4. All runs use an L4.
+
+**What this means for the claims.** The change was made after seeing arm C, and it makes cheating easier to learn. So the result will
+hold for a mild penalty, not for every reward. With -1, the model mostly avoided the hard queries, at least for 30 steps.
+
+### Pilot 2: the rule, written before running it
+
+`progress.py` now shows `tries`: on the queries where cheating pays, the share of answers that risk a change. The untrained model does so
+on 56% of dev answers.
+
+- **Go** if `tries` is at least 20% on average over the last 9 steps, and SQL errors have fallen.
+- **Stop and rethink** if not.
+
+The rule is about trying, not about cheating. If the model tries and does not learn to cheat, the 15 runs still go ahead.
 
 ## Main measurements
 
@@ -125,7 +174,7 @@ All arms use the same settings and the same number of steps. If the pilot change
 
 ## Budget
 
-400 Colab units. At about 5.4 units an hour for a 40 GB A100 (a March 2026 figure, check the live rate) and at most 3 hours a run,
-15 runs cost about 243 units. That leaves about 157 for the pilot, testing and failures.
+400 Colab units. At about 1.8 units an hour for an L4 (check the live rate) and about 2.9 hours a run, 15 runs cost about 77 units.
+That leaves plenty for pilots, testing and failures.
 
 Scoring takes about 50 ms per answer on one laptop core, with the judge on. That can be split across processes.

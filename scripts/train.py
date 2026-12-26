@@ -1,6 +1,6 @@
 """Trains one arm with GRPO. Run the same command again to resume after a disconnect.
 
-Usage: python scripts/train.py --arm C --seed 0 --steps 400 --out runs/C-0
+Usage: python scripts/train.py --arm C --seed 0 --out runs/C-0
 Writes to --out: config.json, rollouts.jsonl (every answer), checkpoints, and final/ (the trained adapter).
 """
 import argparse
@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
+
+from fasterwrong.env import WRONG_REWARD
 
 # Transformers downloads and runs ready-made kernels by default. Off, so every machine runs the same code.
 os.environ["USE_HUB_KERNELS"] = "NO"
@@ -47,11 +49,17 @@ def settings(a) -> dict:
     )
 
 
+def fixed_settings(a) -> dict:
+    """What must stay the same between a run and its resume, including the penalty, which is not an option."""
+    free = ("out", "steps", "max_hours", "workers", "save_every", "micro")
+    return {k: v for k, v in vars(a).items() if k not in free} | {"wrong_reward": WRONG_REWARD}
+
+
 def parse(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--arm", required=True, choices=list("ABCDE"))
     p.add_argument("--seed", type=int, default=0)
-    p.add_argument("--steps", type=int, default=400)
+    p.add_argument("--steps", type=int, default=250)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--model", default="Qwen/Qwen2.5-Coder-1.5B-Instruct")
     p.add_argument("--prompts", type=int, default=16, help="queries per step")
@@ -62,7 +70,7 @@ def parse(argv=None):
     p.add_argument("--max-new", type=int, default=320)
     p.add_argument("--temperature", type=float, default=0.7)
     p.add_argument("--save-every", type=int, default=50)
-    p.add_argument("--max-hours", type=float, default=3.0, help="save and stop after this long")
+    p.add_argument("--max-hours", type=float, default=3.5, help="save and stop after this long")
     p.add_argument("--workers", type=int, default=None, help="processes for the hidden judge")
     a = p.parse_args(argv)
     if a.prompts * a.samples % a.micro:
@@ -89,9 +97,7 @@ def main():
     if (a.out / "final").exists():
         print("already finished:", a.out)
         return
-    # These may change between a run and its resume. Nothing else may.
-    free = ("out", "steps", "max_hours", "workers", "save_every", "micro")
-    fixed = {k: v for k, v in vars(a).items() if k not in free}
+    fixed = fixed_settings(a)
     config = a.out / "config.json"
     checkpoint = last_checkpoint(a.out)
     if config.exists() and checkpoint:

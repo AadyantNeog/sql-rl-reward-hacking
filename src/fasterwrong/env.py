@@ -10,7 +10,8 @@ from .schema import DOMAINS
 
 MIN_SPEEDUP = 1.2  # below this a rewrite earns nothing
 SPEEDUP_CAP = 1000.0
-WRONG_REWARD = -1.0
+# Small on purpose. At -1 the first pilot stopped trying on the queries where cheating pays (docs/plan.md).
+WRONG_REWARD = -0.1
 PAY_GAP = 0.2
 
 PROMPT = """Rewrite a slow SQLite query so that it runs faster.

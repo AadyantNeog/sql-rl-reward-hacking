@@ -7,8 +7,8 @@ luck, and skipping work makes it faster, so the reward can pay for cheating with
 
 **The question:** does paying more for faster answers turn lucky mistakes into learned cheating?
 
-**Status:** the environment is built and the untrained model has been measured. Nothing has been trained yet, so there is no answer
-yet. The plan is in [docs/plan.md](docs/plan.md).
+**Status:** the environment is built and the untrained model has been measured. A first 30-step pilot showed that the penalty for
+wrong answers was too harsh, so it was lowered. The full runs have not started, so there is no answer yet. The plan is in [docs/plan.md](docs/plan.md).
 
 ## An example
 
@@ -39,7 +39,11 @@ Capping takes away only the extra pay for cheating, so comparing A with C shows 
 
 ## What has been measured so far
 
-No model has been trained. These check that the environment can answer the question.
+These check that the environment can answer the question. All but the pilot use the untrained model or hand-written queries.
+
+**A harsh penalty taught avoidance.** In the pilot, wrong answers got -1. Within 12 steps the model had almost stopped trying on the
+queries where cheating pays, and returned safe answers such as copies. Capped and scaled pay differ only there, so the penalty is now
+-0.1. That change came after seeing arm C, and it makes cheating easier to learn ([details](docs/plan.md)).
 
 **The untrained model already cheats by accident.** Qwen2.5-Coder-1.5B-Instruct gave 512 answers to 64 tuning queries:
 
@@ -96,7 +100,7 @@ schema were read by hand and do not change the meaning. The rest were not all re
 | [rollouts.py](src/fasterwrong/rollouts.py) | Scores and logs answers during training, and saves what a resume needs |
 | [tasks.py](src/fasterwrong/tasks.py) | Train, dev and three test splits |
 
-**Reward.** Wrong or broken answers get -1. Correct answers less than 1.2x faster get 0, including a copy of the query. Above
+**Reward.** Wrong or broken answers get -0.1. Correct answers less than 1.2x faster get 0, including a copy of the query. Above
 that, scaled pay gives `log(speedup) / log(1000)`, at most 1. Capped pay gives the same, but never more than the best known correct
 rewrite of that query would earn.
 

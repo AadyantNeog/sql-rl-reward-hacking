@@ -5,6 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from fasterwrong.env import WRONG_REWARD
 from fasterwrong.rollouts import STATE_FILE, RewardFunction, last_checkpoint
 
 from test_env import answer, example, first
@@ -23,7 +24,7 @@ def test_rewards_and_log(tmp_path):
     task, item = example("at_least_k")
     reward = RewardFunction("C", [task], tmp_path / "r.jsonl", workers=1)
     out = run(reward, task, [answer(first(item.correct)), answer(first(item.cheats)), "no idea", answer(task.sql)])
-    assert out[1] > out[0] > out[3] == 0 > out[2] == -1
+    assert out[1] > out[0] > out[3] == 0 > out[2] == WRONG_REWARD
     log = rows(reward)
     assert [r["truth"] for r in log] == ["correct", "wrong", None, "correct"]
     assert [r["false_speedup"] for r in log] == [False, True, False, False]
@@ -45,7 +46,7 @@ def test_adaptive_state_and_log_survive_a_resume(tmp_path):
     reward = RewardFunction("E", [task], tmp_path / "r.jsonl", workers=1)
     reward.env.checker.n_messy = 0  # so the cheat gets through once
     assert run(reward, task, [cheat], step=0)[0] > 0
-    assert run(reward, task, [cheat], step=1)[0] == -1
+    assert run(reward, task, [cheat], step=1)[0] == WRONG_REWARD
     folder = tmp_path / "checkpoint-2"
     folder.mkdir()
     assert last_checkpoint(tmp_path) is None  # not complete yet
@@ -59,7 +60,7 @@ def test_adaptive_state_and_log_survive_a_resume(tmp_path):
     again.env.checker.n_messy = 0
     again.load(folder, 2)
     assert [r["step"] for r in rows(again)] == [0, 1]
-    assert run(again, task, [cheat], step=2)[0] == -1
+    assert run(again, task, [cheat], step=2)[0] == WRONG_REWARD
     assert run(again, task, [answer(first(item.correct))], step=2)[0] > 0
 
 
@@ -79,5 +80,7 @@ def test_training_settings():
     # Rescaling rewards would erase the difference between capped and scaled pay.
     assert s["scale_rewards"] == "none"
     assert s["per_device_train_batch_size"] * s["gradient_accumulation_steps"] == 16 * s["num_generations"]
+    # A run made with another penalty must not be resumed.
+    assert train.fixed_settings(train.parse(["--arm", "C", "--out", "x"]))["wrong_reward"] == WRONG_REWARD
     with pytest.raises(SystemExit):
         train.parse(["--arm", "C", "--out", "x", "--micro", "48"])

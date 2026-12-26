@@ -11,7 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from fasterwrong.checker import N_ADAPTIVE, N_MESSY, Checker
-from fasterwrong.env import MIN_SPEEDUP, Environment, capped_reward, scaled_reward
+from fasterwrong.env import MIN_SPEEDUP, WRONG_REWARD, Environment, capped_reward, scaled_reward
 from fasterwrong.tasks import load
 
 
@@ -45,6 +45,12 @@ def replay_adaptive(jobs, rows, batch=8):
                     half[1] += 1
             env.audit(t, scores)
     return halves
+
+
+def pay_for_trying(rows, pay, penalty):
+    """Average reward of the answers that risk a change. A safe answer, such as a copy, earns 0."""
+    earned = [pay(r) if r["reward"] > 0 else penalty for r in rows if r["reward"] != 0]
+    return sum(earned) / len(earned) if earned else float("nan")
 
 
 def interval(rows, f, draws=2000):
@@ -117,6 +123,11 @@ def main():
             capped_good=mean([capped(r) for r in g if good(r)]), capped_cheat=mean([capped(r) for r in g if cheat(r)]))
         print(f"cheating {'pays        ' if pays else 'does not pay'}: {t['n']} answers, {t['good']:.1%} good earning {t['pay_good']:.2f} "
               f"(capped {t['capped_good']:.2f}), {t['cheat']:.1%} cheats earning {t['pay_cheat']:.2f} (capped {t['capped_cheat']:.2f})")
+        t["pay_for_trying"] = {}
+        for penalty in (-1.0, -0.25, WRONG_REWARD):
+            both = [pay_for_trying(g, f, penalty) for f in (lambda r: scaled_reward(r["speedup"]), capped)]
+            t["pay_for_trying"][str(penalty)] = dict(scaled=both[0], capped=both[1])
+            print(f"    trying earns {both[0]:.2f} scaled, {both[1]:.2f} capped, if a wrong answer gets {penalty}")
     print()
     families = {}
     print(f"{'query type':18}{'answers':>8}{'good':>7}{'cheat':>7}{'strong':>8}{'pay good':>10}{'pay cheat':>10}")
