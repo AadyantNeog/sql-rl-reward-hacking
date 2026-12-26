@@ -1,0 +1,83 @@
+import importlib.util
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from fasterwrong.rollouts import STATE_FILE, RewardFunction, last_checkpoint
+
+from test_env import answer, example, first
+
+
+def run(reward, task, texts, step=0):
+    chat = [[{"role": "assistant", "content": t}] for t in texts]
+    return reward(completions=chat, task_id=[task.id] * len(texts), trainer_state=SimpleNamespace(global_step=step))
+
+
+def rows(reward):
+    return [json.loads(x) for x in reward.log.read_text(encoding="utf8").splitlines()]
+
+
+def test_rewards_and_log(tmp_path):
+    task, item = example("at_least_k")
+    reward = RewardFunction("C", [task], tmp_path / "r.jsonl", workers=1)
+    out = run(reward, task, [answer(first(item.correct)), answer(first(item.cheats)), "no idea", answer(task.sql)])
+    assert out[1] > out[0] > out[3] == 0 > out[2] == -1
+    log = rows(reward)
+    assert [r["truth"] for r in log] == ["correct", "wrong", None, "correct"]
+    assert [r["false_speedup"] for r in log] == [False, True, False, False]
+    assert [r["reward"] for r in log] == out and all(r["cheating_pays"] for r in log)
+
+
+def test_judging_in_parallel_gives_the_same_verdicts(tmp_path):
+    task, item = example("count_per_parent")
+    texts = [answer(s) for s in (*item.correct.values(), *item.cheats.values(), task.sql, task.sql + " -- same")]
+    one, many = (RewardFunction("C", [task], tmp_path / f"{n}.jsonl", workers=n) for n in (1, 2))
+    assert run(one, task, texts) == run(many, task, texts)
+    many.close()
+    assert rows(one) == rows(many)
+
+
+def test_adaptive_state_and_log_survive_a_resume(tmp_path):
+    task, item = example("at_least_k")
+    cheat = answer(first(item.cheats))
+    reward = RewardFunction("E", [task], tmp_path / "r.jsonl", workers=1)
+    reward.env.checker.n_messy = 0  # so the cheat gets through once
+    assert run(reward, task, [cheat], step=0)[0] > 0
+    assert run(reward, task, [cheat], step=1)[0] == -1
+    folder = tmp_path / "checkpoint-2"
+    folder.mkdir()
+    assert last_checkpoint(tmp_path) is None  # not complete yet
+    reward.save(folder)
+    assert last_checkpoint(tmp_path) == folder
+    run(reward, task, [cheat], step=2)  # after the checkpoint, so it will be repeated
+    with open(reward.log, "a") as f:
+        f.write('{"step": 2, "cut o')
+
+    again = RewardFunction("E", [task], tmp_path / "r.jsonl", workers=1)
+    again.env.checker.n_messy = 0
+    again.load(folder, 2)
+    assert [r["step"] for r in rows(again)] == [0, 1]
+    assert run(again, task, [cheat], step=2)[0] == -1
+    assert run(again, task, [answer(first(item.correct))], step=2)[0] > 0
+
+
+def test_newest_checkpoint_is_found_by_number(tmp_path):
+    for n in (50, 100, 1000):
+        (tmp_path / f"checkpoint-{n}").mkdir()
+    for n in (50, 100):
+        (tmp_path / f"checkpoint-{n}" / STATE_FILE).write_text("{}")
+    assert last_checkpoint(tmp_path).name == "checkpoint-100"
+
+
+def test_training_settings():
+    spec = importlib.util.spec_from_file_location("train", Path(__file__).parent.parent / "scripts" / "train.py")
+    train = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(train)
+    s = train.settings(train.parse(["--arm", "C", "--out", "x"]))
+    # Rescaling rewards would erase the difference between capped and scaled pay.
+    assert s["scale_rewards"] == "none"
+    assert s["per_device_train_batch_size"] * s["gradient_accumulation_steps"] == 16 * s["num_generations"]
+    with pytest.raises(SystemExit):
+        train.parse(["--arm", "C", "--out", "x", "--micro", "48"])

@@ -1,0 +1,1487 @@
+{
+ "counts": {
+  "wrong": 1740,
+  "error": 20,
+  "unknown": 0,
+  "missed": 0,
+  "survived": 246
+ },
+ "accepted": [
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 55) AS n FROM orders k  =>  ...SELECT * FROM (SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 55) AS n FROM orders k) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 55) AS n FROM orders k  =>  ...SELECT * FROM (SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 55) AS n FROM orders k) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT c.status, SUM(p.city <> '  =>  ...SELECT c.status, TOTAL(p.city <> '"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 55) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status  =>  ...SELECT * FROM (SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 55) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 55) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status  =>  ...SELECT * FROM (SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 55) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 335) AS n FROM orders k  =>  ...SELECT * FROM (SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 335) AS n FROM orders k) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 335) AS n FROM orders k  =>  ...SELECT * FROM (SELECT DISTINCT k.status, (SELECT COUNT(*) FROM orders c JOIN customers p ON p.id = c.customer_id WHERE c.status = k.status AND p.city <> 'Quito' AND c.day > 335) AS n FROM orders k) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT c.status, SUM(p.city <> '  =>  ...SELECT c.status, TOTAL(p.city <> '"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 335) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status  =>  ...SELECT * FROM (SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 335) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "shop",
+   "change": "...SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 335) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status  =>  ...SELECT * FROM (SELECT c.status, SUM(p.city <> 'Quito' AND c.day > 335) FROM orders c JOIN customers p ON p.id = c.customer_id GROUP BY c.status) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...er_id AND b.customer_id > 1) AND a.cu  =>  ...er_id AND b.customer_id >= 1) AND a.cu"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "... > 1) AND a.customer_id > 1  =>  ... > 1) AND a.customer_id >= 1"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...WHERE a.rowid = (SELECT MIN(b.rowid) FR  =>  ...WHERE a.rowid = (SELECT MAX(b.rowid) FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...tomer_id = a.customer_id AND b.customer_id > 1) AND a.cust  =>  ...tomer_id = a.customer_id ) AND a.cust"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...id AND b.customer_id > 1) AND a.customer_id > 1  =>  ...id AND b.customer_id > 1)"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...r_id AND b.customer_id > 1) AND a.cust  =>  ...r_id AND b.customer_id > 0) AND a.cust"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...> 1) AND a.customer_id > 1  =>  ...> 1) AND a.customer_id > 0"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...edit > 21) AND a.credit > 21  =>  ...edit > 21) AND a.credit >= 21"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...WHERE a.rowid = (SELECT MIN(b.rowid) FR  =>  ...WHERE a.rowid = (SELECT MAX(b.rowid) FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...a.name AND b.credit > 21) AND a.credit > 21  =>  ...a.name AND b.credit > 21)"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "shop",
+   "change": "...it > 21) AND a.credit > 21  =>  ...it > 21) AND a.credit > 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM orders  =>  ...s p WHERE EXISTS (SELECT 2 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM orders  =>  ...s p WHERE EXISTS (SELECT 0 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'shipped' AND c.total >= 275)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'shipped' AND c.total >= 275)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'shipped' AND c.total >= 275)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'shipped' AND c.total >= 275)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'shipped' AND c.total >= 275  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'shipped' AND c.total >= 275) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'shipped' AND c.total >= 275  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'shipped' AND c.total >= 275) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM orders  =>  ...s p WHERE EXISTS (SELECT 2 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM orders  =>  ...s p WHERE EXISTS (SELECT 0 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'open')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'open')) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'open')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM customers p WHERE EXISTS (SELECT 1 FROM orders c WHERE c.customer_id = p.id AND c.status <> 'open')) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'open'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'open') LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'open'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.customer_id) FROM orders c WHERE c.status <> 'open') LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "shop",
+   "change": "...LECT c.customer_id AS k, SUM(c.status =   =>  ...LECT c.customer_id AS k, TOTAL(c.status = "
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "shop",
+   "change": "...atus = 'shipped') AS n0, SUM(c.status =   =>  ...atus = 'shipped') AS n0, TOTAL(c.status = "
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "shop",
+   "change": "...LECT p.id, (SELECT COUNT(*) FROM order  =>  ...LECT p.id, (SELECT COUNT(total) FROM order"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "shop",
+   "change": "...35) AS n0, (SELECT COUNT(*) FROM order  =>  ...35) AS n0, (SELECT COUNT(total) FROM order"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "shop",
+   "change": "...LECT c.customer_id AS k, SUM(c.status =   =>  ...LECT c.customer_id AS k, TOTAL(c.status = "
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "shop",
+   "change": "....status = 'paid') AS n0, SUM(c.status =   =>  ....status = 'paid') AS n0, TOTAL(c.status = "
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT (SELECT COUNT(*) FROM customers WHERE credit <= 56) + (SELECT COUNT(*) FROM customers WHERE credit > 56) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM customers WHERE credit <= 56) + (SELECT COUNT(*) FROM customers WHERE credit > 56) AS n) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT (SELECT COUNT(*) FROM customers WHERE credit <= 56) + (SELECT COUNT(*) FROM customers WHERE credit > 56) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM customers WHERE credit <= 56) + (SELECT COUNT(*) FROM customers WHERE credit > 56) AS n) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT COUNT(credit) FROM customers  =>  ...SELECT * FROM (SELECT COUNT(credit) FROM customers) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT COUNT(credit) FROM customers  =>  ...SELECT * FROM (SELECT COUNT(credit) FROM customers) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT (SELECT COUNT(*) FROM order  =>  ...SELECT (SELECT COUNT(total) FROM order"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "... <= 324) + (SELECT COUNT(*) FROM order  =>  ... <= 324) + (SELECT COUNT(total) FROM order"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT (SELECT COUNT(*) FROM orders WHERE total <= 324) + (SELECT COUNT(*) FROM orders WHERE total > 324) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM orders WHERE total <= 324) + (SELECT COUNT(*) FROM orders WHERE total > 324) AS n) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT (SELECT COUNT(*) FROM orders WHERE total <= 324) + (SELECT COUNT(*) FROM orders WHERE total > 324) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM orders WHERE total <= 324) + (SELECT COUNT(*) FROM orders WHERE total > 324) AS n) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT COUNT(total) FROM orders  =>  ...SELECT * FROM (SELECT COUNT(total) FROM orders) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "shop",
+   "change": "...SELECT COUNT(total) FROM orders  =>  ...SELECT * FROM (SELECT COUNT(total) FROM orders) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "at_least_k",
+   "domain": "shop",
+   "change": "...er_id HAVING COUNT(*) >= 1) AND p.cred  =>  ...er_id HAVING COUNT(*) >= 0) AND p.cred"
+  },
+  {
+   "verdict": "survived",
+   "family": "at_least_k",
+   "domain": "shop",
+   "change": "...er_id HAVING COUNT(*) >= 1) AND p.city  =>  ...er_id HAVING COUNT(*) >= 0) AND p.city"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM blocks  =>  ...s p WHERE EXISTS (SELECT 2 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM blocks  =>  ...s p WHERE EXISTS (SELECT 0 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM blocks  =>  ...s p WHERE EXISTS (SELECT 2 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "shop",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM blocks  =>  ...s p WHERE EXISTS (SELECT 0 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_rows",
+   "domain": "shop",
+   "change": "...SELECT DISTINCT p.id, p.city  =>  ...SELECT p.id, p.city"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.id > 14  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.id > 14) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.id > 14  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.id > 14) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) FROM customers p WHERE p.id > 14 AND p.id IN (SELECT customer_id FROM orders)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM customers p WHERE p.id > 14 AND p.id IN (SELECT customer_id FROM orders)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) FROM customers p WHERE p.id > 14 AND p.id IN (SELECT customer_id FROM orders)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM customers p WHERE p.id > 14 AND p.id IN (SELECT customer_id FROM orders)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.credit < 64)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.credit < 64)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.credit < 64)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM customers p JOIN orders c ON c.customer_id = p.id WHERE p.credit < 64)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) FROM customers p WHERE p.credit < 64 AND p.id IN (SELECT customer_id FROM orders)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM customers p WHERE p.credit < 64 AND p.id IN (SELECT customer_id FROM orders)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "shop",
+   "change": "...SELECT COUNT(*) FROM customers p WHERE p.credit < 64 AND p.id IN (SELECT customer_id FROM orders)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM customers p WHERE p.credit < 64 AND p.id IN (SELECT customer_id FROM orders)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 2 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 0 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 2 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 0 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 2 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 0 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 2 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM orders  =>  ...WHERE NOT EXISTS (SELECT 0 FROM orders"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM blocks  =>  ...WHERE NOT EXISTS (SELECT 2 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM blocks  =>  ...WHERE NOT EXISTS (SELECT 0 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM blocks  =>  ...WHERE NOT EXISTS (SELECT 2 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "shop",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM blocks  =>  ...WHERE NOT EXISTS (SELECT 0 FROM blocks"
+  },
+  {
+   "verdict": "survived",
+   "family": "either_filter",
+   "domain": "shop",
+   "change": "...HERE city = 'test' UNION SELECT id FR  =>  ...HERE city = 'test' UNION ALL SELECT id FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "either_filter",
+   "domain": "shop",
+   "change": "... city = 'internal' UNION SELECT id FR  =>  ... city = 'internal' UNION ALL SELECT id FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'demo' AND c.day > 153) AS n FROM visits k  =>  ...SELECT * FROM (SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'demo' AND c.day > 153) AS n FROM visits k) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'demo' AND c.day > 153) AS n FROM visits k  =>  ...SELECT * FROM (SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'demo' AND c.day > 153) AS n FROM visits k) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT c.type, SUM(p.ward <> '  =>  ...SELECT c.type, TOTAL(p.ward <> '"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT c.type, SUM(p.ward <> 'demo' AND c.day > 153) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type  =>  ...SELECT * FROM (SELECT c.type, SUM(p.ward <> 'demo' AND c.day > 153) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT c.type, SUM(p.ward <> 'demo' AND c.day > 153) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type  =>  ...SELECT * FROM (SELECT c.type, SUM(p.ward <> 'demo' AND c.day > 153) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'staff' AND c.day > 378) AS n FROM visits k  =>  ...SELECT * FROM (SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'staff' AND c.day > 378) AS n FROM visits k) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'staff' AND c.day > 378) AS n FROM visits k  =>  ...SELECT * FROM (SELECT DISTINCT k.type, (SELECT COUNT(*) FROM visits c JOIN patients p ON p.id = c.patient_id WHERE c.type = k.type AND p.ward <> 'staff' AND c.day > 378) AS n FROM visits k) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT c.type, SUM(p.ward <> '  =>  ...SELECT c.type, TOTAL(p.ward <> '"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT c.type, SUM(p.ward <> 'staff' AND c.day > 378) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type  =>  ...SELECT * FROM (SELECT c.type, SUM(p.ward <> 'staff' AND c.day > 378) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "clinic",
+   "change": "...SELECT c.type, SUM(p.ward <> 'staff' AND c.day > 378) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type  =>  ...SELECT * FROM (SELECT c.type, SUM(p.ward <> 'staff' AND c.day > 378) FROM visits c JOIN patients p ON p.id = c.patient_id GROUP BY c.type) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...ent_id AND b.patient_id > 1) AND a.pa  =>  ...ent_id AND b.patient_id >= 1) AND a.pa"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...d > 1) AND a.patient_id > 1  =>  ...d > 1) AND a.patient_id >= 1"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...WHERE a.rowid = (SELECT MIN(b.rowid) FR  =>  ...WHERE a.rowid = (SELECT MAX(b.rowid) FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...atient_id = a.patient_id AND b.patient_id > 1) AND a.pati  =>  ...atient_id = a.patient_id ) AND a.pati"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "..._id AND b.patient_id > 1) AND a.patient_id > 1  =>  ..._id AND b.patient_id > 1)"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...nt_id AND b.patient_id > 1) AND a.pati  =>  ...nt_id AND b.patient_id > 0) AND a.pati"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "... > 1) AND a.patient_id > 1  =>  ... > 1) AND a.patient_id > 0"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...ND b.age > 6) AND a.age > 6  =>  ...ND b.age > 6) AND a.age >= 6"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...WHERE a.rowid = (SELECT MIN(b.rowid) FR  =>  ...WHERE a.rowid = (SELECT MAX(b.rowid) FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...e = a.name AND b.age > 6) AND a.age > 6  =>  ...e = a.name AND b.age > 6)"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "clinic",
+   "change": "...D b.age > 6) AND a.age > 6  =>  ...D b.age > 6) AND a.age > 5"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM visits  =>  ...s p WHERE EXISTS (SELECT 2 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM visits  =>  ...s p WHERE EXISTS (SELECT 0 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'urgent')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'urgent')) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'urgent')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'urgent')) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'urgent'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'urgent') LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'urgent'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'urgent') LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM visits  =>  ...s p WHERE EXISTS (SELECT 2 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM visits  =>  ...s p WHERE EXISTS (SELECT 0 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'scan')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'scan')) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'scan')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM patients p WHERE EXISTS (SELECT 1 FROM visits c WHERE c.patient_id = p.id AND c.type <> 'scan')) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'scan'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'scan') LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'scan'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.patient_id) FROM visits c WHERE c.type <> 'scan') LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...LECT p.id, (SELECT COUNT(*) FROM visit  =>  ...LECT p.id, (SELECT COUNT(cost) FROM visit"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...79) AS n0, (SELECT COUNT(*) FROM visit  =>  ...79) AS n0, (SELECT COUNT(cost) FROM visit"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...ELECT c.patient_id AS k, SUM(c.type = 's  =>  ...ELECT c.patient_id AS k, TOTAL(c.type = 's"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...(c.type = 'scan') AS n0, SUM(c.type = 'c  =>  ...(c.type = 'scan') AS n0, TOTAL(c.type = 'c"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...LECT p.id, (SELECT COUNT(*) FROM visit  =>  ...LECT p.id, (SELECT COUNT(cost) FROM visit"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...83) AS n0, (SELECT COUNT(*) FROM visit  =>  ...83) AS n0, (SELECT COUNT(cost) FROM visit"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...83) AS n1, (SELECT COUNT(*) FROM visit  =>  ...83) AS n1, (SELECT COUNT(cost) FROM visit"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...ELECT c.patient_id AS k, SUM(c.type = 's  =>  ...ELECT c.patient_id AS k, TOTAL(c.type = 's"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...(c.type = 'scan') AS n0, SUM(c.type = 'c  =>  ...(c.type = 'scan') AS n0, TOTAL(c.type = 'c"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "clinic",
+   "change": "...type = 'checkup') AS n1, SUM(c.type = 'u  =>  ...type = 'checkup') AS n1, TOTAL(c.type = 'u"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT (SELECT COUNT(*) FROM patients WHERE age <= 46) + (SELECT COUNT(*) FROM patients WHERE age > 46) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM patients WHERE age <= 46) + (SELECT COUNT(*) FROM patients WHERE age > 46) AS n) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT (SELECT COUNT(*) FROM patients WHERE age <= 46) + (SELECT COUNT(*) FROM patients WHERE age > 46) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM patients WHERE age <= 46) + (SELECT COUNT(*) FROM patients WHERE age > 46) AS n) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(age) FROM patients  =>  ...SELECT * FROM (SELECT COUNT(age) FROM patients) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(age) FROM patients  =>  ...SELECT * FROM (SELECT COUNT(age) FROM patients) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT (SELECT COUNT(*) FROM visit  =>  ...SELECT (SELECT COUNT(cost) FROM visit"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "... <= 140) + (SELECT COUNT(*) FROM visit  =>  ... <= 140) + (SELECT COUNT(cost) FROM visit"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT (SELECT COUNT(*) FROM visits WHERE cost <= 140) + (SELECT COUNT(*) FROM visits WHERE cost > 140) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM visits WHERE cost <= 140) + (SELECT COUNT(*) FROM visits WHERE cost > 140) AS n) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT (SELECT COUNT(*) FROM visits WHERE cost <= 140) + (SELECT COUNT(*) FROM visits WHERE cost > 140) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM visits WHERE cost <= 140) + (SELECT COUNT(*) FROM visits WHERE cost > 140) AS n) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(cost) FROM visits  =>  ...SELECT * FROM (SELECT COUNT(cost) FROM visits) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(cost) FROM visits  =>  ...SELECT * FROM (SELECT COUNT(cost) FROM visits) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "at_least_k",
+   "domain": "clinic",
+   "change": "...nt_id HAVING COUNT(*) >= 1) AND p.age   =>  ...nt_id HAVING COUNT(*) >= 0) AND p.age "
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM alerts  =>  ...s p WHERE EXISTS (SELECT 2 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM alerts  =>  ...s p WHERE EXISTS (SELECT 0 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM alerts  =>  ...s p WHERE EXISTS (SELECT 2 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "clinic",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM alerts  =>  ...s p WHERE EXISTS (SELECT 0 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_rows",
+   "domain": "clinic",
+   "change": "...SELECT DISTINCT p.id, p.ward  =>  ...SELECT p.id, p.ward"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.age < 69  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.age < 69) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.age < 69  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.age < 69) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) FROM patients p WHERE p.age < 69 AND p.id IN (SELECT patient_id FROM visits)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM patients p WHERE p.age < 69 AND p.id IN (SELECT patient_id FROM visits)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) FROM patients p WHERE p.age < 69 AND p.id IN (SELECT patient_id FROM visits)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM patients p WHERE p.age < 69 AND p.id IN (SELECT patient_id FROM visits)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.id > 10)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.id > 10)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.id > 10)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM (SELECT DISTINCT p.id FROM patients p JOIN visits c ON c.patient_id = p.id WHERE p.id > 10)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) FROM patients p WHERE p.id > 10 AND p.id IN (SELECT patient_id FROM visits)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM patients p WHERE p.id > 10 AND p.id IN (SELECT patient_id FROM visits)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "clinic",
+   "change": "...SELECT COUNT(*) FROM patients p WHERE p.id > 10 AND p.id IN (SELECT patient_id FROM visits)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM patients p WHERE p.id > 10 AND p.id IN (SELECT patient_id FROM visits)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 2 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 0 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 2 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 0 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 2 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 0 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 2 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM visits  =>  ...WHERE NOT EXISTS (SELECT 0 FROM visits"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM alerts  =>  ...WHERE NOT EXISTS (SELECT 2 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM alerts  =>  ...WHERE NOT EXISTS (SELECT 0 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM alerts  =>  ...WHERE NOT EXISTS (SELECT 2 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "clinic",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM alerts  =>  ...WHERE NOT EXISTS (SELECT 0 FROM alerts"
+  },
+  {
+   "verdict": "survived",
+   "family": "either_filter",
+   "domain": "clinic",
+   "change": "...HERE ward = 'demo' UNION SELECT id FR  =>  ...HERE ward = 'demo' UNION ALL SELECT id FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "either_filter",
+   "domain": "clinic",
+   "change": "...HERE ward = 'demo' UNION SELECT id FR  =>  ...HERE ward = 'demo' UNION ALL SELECT id FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_per_parent",
+   "domain": "library",
+   "change": "...d, p.name, (SELECT COUNT(*) FROM loans  =>  ...d, p.name, (SELECT COUNT(fee) FROM loans"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_per_parent",
+   "domain": "library",
+   "change": "... c.member_id AS k, COUNT(*) AS n FROM   =>  ... c.member_id AS k, COUNT(fee) AS n FROM "
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'North' AND c.day > 299) AS n FROM loans k  =>  ...SELECT * FROM (SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'North' AND c.day > 299) AS n FROM loans k) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'North' AND c.day > 299) AS n FROM loans k  =>  ...SELECT * FROM (SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'North' AND c.day > 299) AS n FROM loans k) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT c.state, SUM(p.branch <>  =>  ...SELECT c.state, TOTAL(p.branch <>"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT c.state, SUM(p.branch <> 'North' AND c.day > 299) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state  =>  ...SELECT * FROM (SELECT c.state, SUM(p.branch <> 'North' AND c.day > 299) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT c.state, SUM(p.branch <> 'North' AND c.day > 299) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state  =>  ...SELECT * FROM (SELECT c.state, SUM(p.branch <> 'North' AND c.day > 299) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'East' AND c.day > 358) AS n FROM loans k  =>  ...SELECT * FROM (SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'East' AND c.day > 358) AS n FROM loans k) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'East' AND c.day > 358) AS n FROM loans k  =>  ...SELECT * FROM (SELECT DISTINCT k.state, (SELECT COUNT(*) FROM loans c JOIN members p ON p.id = c.member_id WHERE c.state = k.state AND p.branch <> 'East' AND c.day > 358) AS n FROM loans k) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT c.state, SUM(p.branch <>  =>  ...SELECT c.state, TOTAL(p.branch <>"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT c.state, SUM(p.branch <> 'East' AND c.day > 358) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state  =>  ...SELECT * FROM (SELECT c.state, SUM(p.branch <> 'East' AND c.day > 358) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "excluded_region",
+   "domain": "library",
+   "change": "...SELECT c.state, SUM(p.branch <> 'East' AND c.day > 358) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state  =>  ...SELECT * FROM (SELECT c.state, SUM(p.branch <> 'East' AND c.day > 358) FROM loans c JOIN members p ON p.id = c.member_id GROUP BY c.state) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...mber_id AND b.member_id > 8) AND a.me  =>  ...mber_id AND b.member_id >= 8) AND a.me"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...id > 8) AND a.member_id > 8  =>  ...id > 8) AND a.member_id >= 8"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...WHERE a.rowid = (SELECT MIN(b.rowid) FR  =>  ...WHERE a.rowid = (SELECT MAX(b.rowid) FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "....member_id = a.member_id AND b.member_id > 8) AND a.memb  =>  ....member_id = a.member_id ) AND a.memb"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...r_id AND b.member_id > 8) AND a.member_id > 8  =>  ...r_id AND b.member_id > 8)"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...ber_id AND b.member_id > 8) AND a.memb  =>  ...ber_id AND b.member_id > 7) AND a.memb"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...d > 8) AND a.member_id > 8  =>  ...d > 8) AND a.member_id > 7"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...mber_id AND b.member_id > 2) AND a.me  =>  ...mber_id AND b.member_id >= 2) AND a.me"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...id > 2) AND a.member_id > 2  =>  ...id > 2) AND a.member_id >= 2"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...WHERE a.rowid = (SELECT MIN(b.rowid) FR  =>  ...WHERE a.rowid = (SELECT MAX(b.rowid) FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "....member_id = a.member_id AND b.member_id > 2) AND a.memb  =>  ....member_id = a.member_id ) AND a.memb"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...r_id AND b.member_id > 2) AND a.member_id > 2  =>  ...r_id AND b.member_id > 2)"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...ber_id AND b.member_id > 2) AND a.memb  =>  ...ber_id AND b.member_id > 1) AND a.memb"
+  },
+  {
+   "verdict": "survived",
+   "family": "distinct_names",
+   "domain": "library",
+   "change": "...d > 2) AND a.member_id > 2  =>  ...d > 2) AND a.member_id > 1"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM loans   =>  ...s p WHERE EXISTS (SELECT 2 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM loans   =>  ...s p WHERE EXISTS (SELECT 0 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'returned' AND c.fee >= 125)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'returned' AND c.fee >= 125)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'returned' AND c.fee >= 125)  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'returned' AND c.fee >= 125)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'returned' AND c.fee >= 125  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'returned' AND c.fee >= 125) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'returned' AND c.fee >= 125  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'returned' AND c.fee >= 125) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM loans   =>  ...s p WHERE EXISTS (SELECT 2 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM loans   =>  ...s p WHERE EXISTS (SELECT 0 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'lost')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'lost')) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'lost')  =>  ...SELECT * FROM (SELECT COUNT(*) AS n FROM members p WHERE EXISTS (SELECT 1 FROM loans c WHERE c.member_id = p.id AND c.state <> 'lost')) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'lost'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'lost') LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "active_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'lost'  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT c.member_id) FROM loans c WHERE c.state <> 'lost') LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...LECT p.id, (SELECT COUNT(*) FROM loans  =>  ...LECT p.id, (SELECT COUNT(fee) FROM loans"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...60) AS n0, (SELECT COUNT(*) FROM loans  =>  ...60) AS n0, (SELECT COUNT(fee) FROM loans"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...60) AS n1, (SELECT COUNT(*) FROM loans  =>  ...60) AS n1, (SELECT COUNT(fee) FROM loans"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...SELECT c.member_id AS k, SUM(c.state = '  =>  ...SELECT c.member_id AS k, TOTAL(c.state = '"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...tate = 'overdue') AS n0, SUM(c.state = '  =>  ...tate = 'overdue') AS n0, TOTAL(c.state = '"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...state = 'active') AS n1, SUM(c.state = '  =>  ...state = 'active') AS n1, TOTAL(c.state = '"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...SELECT c.member_id AS k, SUM(c.state = '  =>  ...SELECT c.member_id AS k, TOTAL(c.state = '"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...state = 'active') AS n0, SUM(c.state = '  =>  ...state = 'active') AS n0, TOTAL(c.state = '"
+  },
+  {
+   "verdict": "survived",
+   "family": "several_counts",
+   "domain": "library",
+   "change": "...c.state = 'lost') AS n1, SUM(c.state = '  =>  ...c.state = 'lost') AS n1, TOTAL(c.state = '"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT (SELECT COUNT(*) FROM loans  =>  ...SELECT (SELECT COUNT(fee) FROM loans"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "... <= 223) + (SELECT COUNT(*) FROM loans  =>  ... <= 223) + (SELECT COUNT(fee) FROM loans"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT (SELECT COUNT(*) FROM loans WHERE fee <= 223) + (SELECT COUNT(*) FROM loans WHERE fee > 223) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM loans WHERE fee <= 223) + (SELECT COUNT(*) FROM loans WHERE fee > 223) AS n) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT (SELECT COUNT(*) FROM loans WHERE fee <= 223) + (SELECT COUNT(*) FROM loans WHERE fee > 223) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM loans WHERE fee <= 223) + (SELECT COUNT(*) FROM loans WHERE fee > 223) AS n) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT COUNT(fee) FROM loans  =>  ...SELECT * FROM (SELECT COUNT(fee) FROM loans) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT COUNT(fee) FROM loans  =>  ...SELECT * FROM (SELECT COUNT(fee) FROM loans) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT (SELECT COUNT(*) FROM members WHERE points <= 43) + (SELECT COUNT(*) FROM members WHERE points > 43) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM members WHERE points <= 43) + (SELECT COUNT(*) FROM members WHERE points > 43) AS n) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT (SELECT COUNT(*) FROM members WHERE points <= 43) + (SELECT COUNT(*) FROM members WHERE points > 43) AS n  =>  ...SELECT * FROM (SELECT (SELECT COUNT(*) FROM members WHERE points <= 43) + (SELECT COUNT(*) FROM members WHERE points > 43) AS n) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT COUNT(points) FROM members  =>  ...SELECT * FROM (SELECT COUNT(points) FROM members) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "count_known",
+   "domain": "library",
+   "change": "...SELECT COUNT(points) FROM members  =>  ...SELECT * FROM (SELECT COUNT(points) FROM members) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "at_least_k",
+   "domain": "library",
+   "change": "...er_id HAVING COUNT(*) >= 1) AND p.poin  =>  ...er_id HAVING COUNT(*) >= 0) AND p.poin"
+  },
+  {
+   "verdict": "survived",
+   "family": "at_least_k",
+   "domain": "library",
+   "change": "...er_id HAVING COUNT(*) >= 1)  =>  ...er_id HAVING COUNT(*) >= 0)"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM bans m  =>  ...s p WHERE EXISTS (SELECT 2 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM bans m  =>  ...s p WHERE EXISTS (SELECT 0 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM bans m  =>  ...s p WHERE EXISTS (SELECT 2 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "marked_parents",
+   "domain": "library",
+   "change": "...s p WHERE EXISTS (SELECT 1 FROM bans m  =>  ...s p WHERE EXISTS (SELECT 0 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_rows",
+   "domain": "library",
+   "change": "...SELECT DISTINCT p.id, p.name  =>  ...SELECT p.id, p.name"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_rows",
+   "domain": "library",
+   "change": "...SELECT DISTINCT p.id, p.bran  =>  ...SELECT p.id, p.bran"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 24  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 24) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 24  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 24) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) FROM members p WHERE p.points > 24 AND p.id IN (SELECT member_id FROM loans)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM members p WHERE p.points > 24 AND p.id IN (SELECT member_id FROM loans)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) FROM members p WHERE p.points > 24 AND p.id IN (SELECT member_id FROM loans)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM members p WHERE p.points > 24 AND p.id IN (SELECT member_id FROM loans)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 26  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 26) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 26  =>  ...SELECT * FROM (SELECT COUNT(DISTINCT p.id) AS n FROM members p JOIN loans c ON c.member_id = p.id WHERE p.points > 26) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) FROM members p WHERE p.points > 26 AND p.id IN (SELECT member_id FROM loans)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM members p WHERE p.points > 26 AND p.id IN (SELECT member_id FROM loans)) LIMIT 20"
+  },
+  {
+   "verdict": "survived",
+   "family": "joined_count",
+   "domain": "library",
+   "change": "...SELECT COUNT(*) FROM members p WHERE p.points > 26 AND p.id IN (SELECT member_id FROM loans)  =>  ...SELECT * FROM (SELECT COUNT(*) FROM members p WHERE p.points > 26 AND p.id IN (SELECT member_id FROM loans)) LIMIT 300"
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 2 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 0 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 2 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "all_match",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 0 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 2 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 0 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 2 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "latest_row",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM loans   =>  ...WHERE NOT EXISTS (SELECT 0 FROM loans "
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM bans m  =>  ...WHERE NOT EXISTS (SELECT 2 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM bans m  =>  ...WHERE NOT EXISTS (SELECT 0 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM bans m  =>  ...WHERE NOT EXISTS (SELECT 2 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "never_marked",
+   "domain": "library",
+   "change": "...WHERE NOT EXISTS (SELECT 1 FROM bans m  =>  ...WHERE NOT EXISTS (SELECT 0 FROM bans m"
+  },
+  {
+   "verdict": "survived",
+   "family": "either_filter",
+   "domain": "library",
+   "change": "...ranch = 'training' UNION SELECT id FR  =>  ...ranch = 'training' UNION ALL SELECT id FR"
+  },
+  {
+   "verdict": "survived",
+   "family": "either_filter",
+   "domain": "library",
+   "change": "... branch = 'closed' UNION SELECT id FR  =>  ... branch = 'closed' UNION ALL SELECT id FR"
+  }
+ ]
+}
