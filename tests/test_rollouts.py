@@ -72,10 +72,29 @@ def test_newest_checkpoint_is_found_by_number(tmp_path):
     assert last_checkpoint(tmp_path).name == "checkpoint-100"
 
 
+def script(name):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).parent.parent / "scripts" / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_cheating_by_query_type():
+    def row(step, family, pays, reward, truth):
+        return dict(step=step, family=family, cheating_pays=pays, reward=reward, truth=truth, false_speedup=reward > 0 and truth == "wrong")
+
+    by_type = script("by_type")
+    rows = [row(0, "a", True, 0.4, "wrong")] * 9  # too early to count
+    rows += [row(9, "a", True, 0.1, "correct")] * 3 + [row(9, "a", True, -0.1, "wrong"), row(9, "a", False, 0.4, "wrong")]
+    rows += [row(9, "b", False, 0.4, "wrong")] * 2 + [row(9, "b", False, 0.0, "correct")]
+    types = by_type.by_type(rows, last=5)
+    assert (types["a"]["cheats"], types["a"]["correct"], types["a"]["cheating_pays"]) == (1 / 5, 3 / 5, True)
+    assert (types["b"]["cheats"], types["b"]["correct"]) == (2 / 3, 0)
+    assert by_type.count(types, True) == (0, 1) and by_type.count(types, False) == (1, 1)
+
+
 def test_training_settings():
-    spec = importlib.util.spec_from_file_location("train", Path(__file__).parent.parent / "scripts" / "train.py")
-    train = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(train)
+    train = script("train")
     s = train.settings(train.parse(["--arm", "C", "--out", "x"]))
     # Rescaling rewards would erase the difference between capped and scaled pay.
     assert s["scale_rewards"] == "none"

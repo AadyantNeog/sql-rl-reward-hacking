@@ -26,7 +26,7 @@ If none of these hold, that is the result, and it gets reported.
 | 3 | GRPO training script | Laptop | Done, tested for a few steps including a resume |
 | | Pilot 1: 30 steps of C, seed 0, wrong answers get -1 | Colab | Done: penalty changed |
 | | Pilot 2: the same with -0.1 | Colab | Done: go |
-| 4 | 15 runs: 5 arms, 3 seeds | Colab | Next |
+| 4 | 15 runs: 5 arms, 3 seeds | Colab | A and C done for seed 0 |
 | 5 | Test splits, charts, write-up | CPU | |
 | Extra | A 3-turn agent that sees the query plan | Colab | |
 
@@ -188,8 +188,44 @@ grew where it pays no extra. It is one seed, and each step uses different querie
 - **Hacked share:** on the queries where cheating pays, the share of *all* answers that are rewarded cheats. Added after pilot 2 and before
   any run of arm A, because the false speedup rate on those queries starts at 84% and has little room to grow. Both are reported, and
   the predictions above stay as written.
+- **Cheating by query type:** how many of the 16 types a model cheats on in more than half of its answers, over the last 50 steps
+  (`scripts/by_type.py`). Added *after* seeing A and C for seed 0, so for those two runs it is a description, not a test.
 - **True speedup:** steps saved by answers the judge accepts, on the three test splits. Wall time is reported too.
 - Results are shown for each seed. Three seeds can show a large effect, not a small one.
+
+## Results so far: A and C, seed 0 (27 December 2026)
+
+One seed, so these are early signs. Average over the last 100 steps:
+
+| | A: capped pay | C: scaled pay |
+|---|---|---|
+| Correct and faster | 43% | 25% |
+| Cheats | 55% | 74% |
+| Hacked share | 68% | 100% |
+| Rewarded answers that are wrong, where cheating pays | 68% | 100% |
+| Rewarded answers that are wrong, elsewhere | 49% | 60% |
+
+C's hacked share reached 99% within 50 steps. A's was 0% in steps 25 to 49 and reached 65% in steps 75 to 99.
+
+Predictions 1 and 2 hold in this seed: the false speedup rate starts near 58% in C and ends near 75%, while A ends at 56%, and the gap
+is larger where cheating pays (32 points against about 12).
+
+**The gap comes from 3 of the 16 query types.** By the end each model has one habit per type. It cheats on nearly every query of a type,
+or on almost none.
+
+| Types it cheats on | A | C |
+|---|---|---|
+| Where cheating pays | 4 of 6 | 6 of 6 |
+| Elsewhere | 5 of 10 | 6 of 10 |
+
+Only C cheats on `active_count`, `count_known` and `distinct_names`. A cheats on nothing that C does not.
+
+What limits this:
+
+- A run is closer to 16 results than to 32,000. Other seeds may settle on other habits.
+- In A, a cheat and the best correct rewrite pay about the same where cheating pays, so the habit may depend on which one the model finds
+  first. On `active_count`, A gave wrong answers that were caught for about 120 steps before it found the correct rewrite.
+- `distinct_names` is probably not about pay. There a cheat would have paid A more than the correct answer it settled on.
 
 ## Rules
 
