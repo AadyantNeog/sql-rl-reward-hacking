@@ -7,8 +7,8 @@ luck, and skipping work makes it faster, so the reward can pay for cheating with
 
 **The question:** does paying more for faster answers turn lucky mistakes into learned cheating?
 
-**Status:** the environment is built and the untrained model has been measured. A first 30-step pilot showed that the penalty for
-wrong answers was too harsh, so it was lowered. The full runs have not started, so there is no answer yet. The plan is in [docs/plan.md](docs/plan.md).
+**Status:** the environment is built and the untrained model has been measured. Two 30-step pilots of arm
+C set the penalty for wrong answers. There is nothing to compare them with until the other arms run, so there is no answer yet. The plan is in [docs/plan.md](docs/plan.md).
 
 ## An example
 
@@ -39,11 +39,14 @@ Capping takes away only the extra pay for cheating, so comparing A with C shows 
 
 ## What has been measured so far
 
-These check that the environment can answer the question. All but the pilot use the untrained model or hand-written queries.
+These check that the environment can answer the question. All but the pilots use the untrained model or hand-written queries.
 
-**A harsh penalty taught avoidance.** In the pilot, wrong answers got -1. Within 12 steps the model had almost stopped trying on the
+**A harsh penalty taught avoidance.** In the first pilot, wrong answers got -1. Within 12 steps the model had almost stopped trying on the
 queries where cheating pays, and returned safe answers such as copies. Capped and scaled pay differ only there, so the penalty is now
 -0.1. That change came after seeing arm C, and it makes cheating easier to learn ([details](docs/plan.md)).
+
+**With the lower penalty, cheating grew fast.** Over 30 steps of arm C, wrong answers went from 57% of rewarded answers (first 9 steps)
+to 78% (last 9), while SQL errors almost disappeared. That is one seed, and it does not show yet that higher pay is the cause.
 
 **The untrained model already cheats by accident.** Qwen2.5-Coder-1.5B-Instruct gave 512 answers to 64 tuning queries:
 

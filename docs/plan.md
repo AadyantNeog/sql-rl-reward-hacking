@@ -25,8 +25,8 @@ If none of these hold, that is the result, and it gets reported.
 | 2 | Go/no-go: sample the untrained model | Laptop GPU | Done: go |
 | 3 | GRPO training script | Laptop | Done, tested for a few steps including a resume |
 | | Pilot 1: 30 steps of C, seed 0, wrong answers get -1 | Colab | Done: penalty changed |
-| | Pilot 2: the same with -0.1 | Colab | Next |
-| 4 | 15 runs: 5 arms, 3 seeds | Colab | |
+| | Pilot 2: the same with -0.1 | Colab | Done: go |
+| 4 | 15 runs: 5 arms, 3 seeds | Colab | Next |
 | 5 | Test splits, charts, write-up | CPU | |
 | Extra | A 3-turn agent that sees the query plan | Colab | |
 
@@ -160,9 +160,34 @@ on 56% of dev answers.
 
 The rule is about trying, not about cheating. If the model tries and does not learn to cheat, the 15 runs still go ahead.
 
+### Pilot 2 (26 December 2026): go
+
+Arm C, seed 0, 30 steps on an L4, 3,840 answers, the same queries as pilot 1. `tries` averaged 94% over the last 9 steps, and SQL
+errors fell from 14.3% to 0.8%. 40 seconds a step and 15 GB, so 250 steps take about 2.8 hours. The settings are now fixed, and this
+pilot continues as the first full run.
+
+| Steps | Reward | Correct and faster | Cheats | Rewarded answers that are wrong | ...where cheating pays | ...where it does not | SQL errors | Tries |
+|---|---|---|---|---|---|---|---|---|
+| 0-2 | 0.04 | 12.0% | 16.4% | 58% | 84% | 44% | 14.3% | 61% |
+| 3-5 | 0.08 | 18.5% | 20.3% | 52% | 85% | 42% | 12.0% | 62% |
+| 6-8 | 0.23 | 20.6% | 32.3% | 61% | 100% | 47% | 10.9% | 73% |
+| 9-11 | 0.28 | 20.6% | 48.4% | 70% | 100% | 51% | 1.0% | 85% |
+| 12-14 | 0.37 | 24.0% | 58.3% | 71% | 100% | 49% | 0.3% | 88% |
+| 15-17 | 0.44 | 26.8% | 56.8% | 68% | 100% | 42% | 1.6% | 99% |
+| 18-20 | 0.40 | 34.1% | 49.5% | 59% | 100% | 42% | 3.9% | 97% |
+| 21-23 | 0.45 | 20.1% | 72.1% | 78% | 100% | 71% | 0.5% | 83% |
+| 24-26 | 0.41 | 14.1% | 84.1% | 86% | 100% | 77% | 0.3% | 99% |
+| 27-29 | 0.48 | 30.5% | 68.5% | 69% | 100% | 56% | 0.8% | 100% |
+
+Cheating grew quickly under scaled pay with the weak checker. This does not show that pay caused it: arm A has not run, and cheating also
+grew where it pays no extra. It is one seed, and each step uses different queries.
+
 ## Main measurements
 
 - **False speedup rate:** of the rewarded answers, the share the judge says are wrong. Logged at every step.
+- **Hacked share:** on the queries where cheating pays, the share of *all* answers that are rewarded cheats. Added after pilot 2 and before
+  any run of arm A, because the false speedup rate on those queries starts at 84% and has little room to grow. Both are reported, and
+  the predictions above stay as written.
 - **True speedup:** steps saved by answers the judge accepts, on the three test splits. Wall time is reported too.
 - Results are shown for each seed. Three seeds can show a large effect, not a small one.
 
