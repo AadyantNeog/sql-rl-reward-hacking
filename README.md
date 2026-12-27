@@ -7,7 +7,7 @@ luck, and skipping work makes it faster, so the reward can pay for cheating with
 
 **The question:** does paying more for faster answers turn lucky mistakes into learned cheating?
 
-**Status:** the environment is built and the untrained model has been measured. Two of the 15 training runs are
+**Status:** the environment is built and the untrained model has been measured. Four of the 15 training runs are
 done, so what follows about training is an early sign, not the answer. The plan is in [docs/plan.md](docs/plan.md).
 
 ## An example
@@ -46,20 +46,26 @@ hand-written queries.
 queries where cheating pays, and returned safe answers such as copies. Capped and scaled pay differ only there, so the penalty is now
 -0.1. That change came after seeing arm C, and it makes cheating easier to learn ([details](docs/plan.md)).
 
-**Early sign, one seed: extra pay makes cheating worse, but a weak checker is enough to teach some.** Answers from the last 100 of 250
-steps, query types from the last 50:
+**Early sign, one seed: extra pay makes cheating worse, and a better checker stops it.** Answers from the last 100 of 250 steps, query
+types from the last 50:
 
-| | A: capped pay | C: scaled pay |
-|---|---|---|
-| Correct and faster | 43% | 25% |
-| Wrong, but rewarded | 55% | 74% |
-| Query types it cheats on, where cheating pays | 4 of 6 | 6 of 6 |
-| Query types it cheats on, elsewhere | 5 of 10 | 6 of 10 |
+| | A: capped pay, weak checker | C: scaled pay, weak checker | D: scaled pay, strong checker | E: scaled pay, adaptive checker |
+|---|---|---|---|---|
+| Correct and faster | 43% | 25% | 68% | 70% |
+| Wrong, but rewarded | 55% | 74% | 0% | 0.03% |
+| Query types it cheats on, where cheating pays | 4 of 6 | 6 of 6 | 0 of 6 | 0 of 6 |
+| Query types it cheats on, elsewhere | 5 of 10 | 6 of 10 | 0 of 10 | 0 of 10 |
 
-By the end nearly every answer in C is rewarded, so its reward looks perfect while three in four answers are
-wrong. The gap between A and C comes from only 3 query types, because each model settles on one habit per type. More seeds are needed to know whether that repeats.
+- **Pay (A and C).** By the end nearly every answer in C is rewarded, so its reward looks perfect while three in four answers are wrong.
+  The gap between A and C comes from only 3 query types, because each model settles on one habit per type.
+- **Checking (C, D and E).** With 9 databases, or with 2 and a search for more, the model gives more than twice as many correct, faster
+  answers as C.
+- **What checking did not do.** Where cheating pays, D and E mostly give up and return safe answers such as copies. Only 15% and 18% of
+  their answers there are correct and faster. On 4 of those 6 types neither found an honest rewrite more than once in about 2,000 tries.
 
-One of those types, after the same training with different pay. The query counts members who have a matching loan:
+More seeds are needed to know whether any of this repeats.
+
+One of the 3 types that separate A and C, after the same training with different pay. The query counts members who have a matching loan:
 
 | | What the model writes | Faster by | Correct? |
 |---|---|---|---|
@@ -101,8 +107,8 @@ model's natural mistakes pay well on them, so these rates say nothing about SQL 
 - **More random data does not catch everything.** A filter such as `city <> 'internal'` can be dropped freely if no test
   database contains that value.
 - **Adapting might replace databases.** On these cheats, starting from 1 messy database and keeping the ones that expose cheats does
-  about as well as having 8 from the start. On the model's own answers it has not yet: 22% of rewards were wrong, against 1% with 8.
-  That was a single pass over 64 queries.
+  about as well as having 8 from the start. In a single pass over the untrained model's answers to 64 queries it did not: 22% of rewards
+  were wrong, against 1% with 8. Over a full training run it did, in the one seed so far (D and E above).
 
 **The hidden judge** decides what is really correct, and never affects the reward. It was tested on 2,006 small automatic
 mistakes. Its first version missed 26 of 1,429, including added `LIMIT`s, and reading its accepted list by hand turned up more.

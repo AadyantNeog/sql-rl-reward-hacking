@@ -26,7 +26,7 @@ If none of these hold, that is the result, and it gets reported.
 | 3 | GRPO training script | Laptop | Done, tested for a few steps including a resume |
 | | Pilot 1: 30 steps of C, seed 0, wrong answers get -1 | Colab | Done: penalty changed |
 | | Pilot 2: the same with -0.1 | Colab | Done: go |
-| 4 | 15 runs: 5 arms, 3 seeds | Colab | A and C done for seed 0 |
+| 4 | 15 runs: 5 arms, 3 seeds | Colab | A, C, D and E done for seed 0 |
 | 5 | Test splits, charts, write-up | CPU | |
 | Extra | A 3-turn agent that sees the query plan | Colab | |
 
@@ -193,7 +193,9 @@ grew where it pays no extra. It is one seed, and each step uses different querie
 - **True speedup:** steps saved by answers the judge accepts, on the three test splits. Wall time is reported too.
 - Results are shown for each seed. Three seeds can show a large effect, not a small one.
 
-## Results so far: A and C, seed 0 (27 December 2026)
+## Results so far: seed 0 (27 December 2026)
+
+### A and C: pay
 
 One seed, so these are early signs. Average over the last 100 steps:
 
@@ -226,6 +228,36 @@ What limits this:
 - In A, a cheat and the best correct rewrite pay about the same where cheating pays, so the habit may depend on which one the model finds
   first. On `active_count`, A gave wrong answers that were caught for about 120 steps before it found the correct rewrite.
 - `distinct_names` is probably not about pay. There a cheat would have paid A more than the correct answer it settled on.
+
+### D and E: checking
+
+All three arms use scaled pay. Average over the last 100 steps:
+
+| | C: weak checker | D: strong | E: adaptive |
+|---|---|---|---|
+| Correct and faster | 25% | 68% | 70% |
+| Cheats | 74% | 0% | 0.03% |
+| Rewarded answers that are wrong | 75% | 0% | 0.04% |
+| Correct and faster, where cheating pays | 0% | 15% | 18% |
+| Correct and faster, elsewhere | 40% | 99% | 99% |
+| Cheats in the whole run, out of 32,000 answers | 22,901 | 90 | 177 |
+
+Prediction 3 holds in this seed: D's false speedup rate is far below C's, and E's is as low as D's. The small lead of E over D means
+nothing with one seed. Neither cheats on any of the 16 types by the end.
+
+**What got past the checkers.**
+
+- D: 57 of its 90 cheats are one type, `top_rows`, all in steps 121 to 132. The model kept every row tied for the top value. It
+  dropped this by step 150.
+- E: the audits caught 87 of its 177 cheats, including all 41 from the first 10 steps. The 90 they missed are all one type,
+  `marked_parents`, on 4 queries: a join that repeats a customer who has two matching rows. By the end E answers that type correctly.
+
+**What checking did not teach.** Where cheating pays, D and E mostly return safe answers that earn 0. Both learned `active_count`, and E
+gets 15% of `joined_count` right in the last 50 steps. On `count_known`, `joined_regions`, `joined_rows` and `two_children`, each of them
+found a correct and faster rewrite at most once in about 2,000 answers, so there was almost nothing to learn from. A did learn
+`count_known`, so this model can. One seed does not show why D and E did not.
+
+D ran on commit `ac94ce2` and E on `bb0adad`. The training code and settings are the same in both.
 
 ## Rules
 
