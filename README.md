@@ -156,12 +156,13 @@ To sample the model again you need an NVIDIA GPU, PyTorch with GPU support, and 
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AadyantNeog/sql-rl-reward-hacking/blob/main/notebooks/train.ipynb)
 
-The notebook installs everything, trains one arm with one seed, saves to Google Drive, and continues where it stopped if you run it
-again. On your own GPU:
+The notebook installs everything, trains the runs in its list one after the other, saves to Google Drive, and continues where it
+stopped if you run it again. On your own GPU:
 
 ```
 pip install -e ".[train]"
 python scripts/train.py --arm C --seed 0 --out runs/C-0
+python scripts/train_all.py A-0 C-0 --out runs     # or several, one after the other
 python scripts/progress.py runs/C-0     # how it changed during training
 python scripts/by_type.py runs/C-0      # which query types it cheats on
 ```

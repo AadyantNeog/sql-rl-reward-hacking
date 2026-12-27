@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -103,3 +104,33 @@ def test_training_settings():
     assert train.fixed_settings(train.parse(["--arm", "C", "--out", "x"]))["wrong_reward"] == WRONG_REWARD
     with pytest.raises(SystemExit):
         train.parse(["--arm", "C", "--out", "x", "--micro", "48"])
+
+
+def test_queue_skips_finished_runs_and_retries_the_rest(tmp_path):
+    queue = script("train_all")
+    runs = queue.parse_runs("A-0, E-0 B-0  C-1 B-0")
+    assert runs == [("A", 0), ("E", 0), ("B", 0), ("C", 1)]
+    (tmp_path / "A-0" / "final").mkdir(parents=True)
+    calls = []
+
+    def train(arm, seed, folder):
+        calls.append(folder.name)
+        # B-0 needs a second go, and C-1 never works.
+        if arm == "E" or (arm == "B" and calls.count("B-0") == 2):
+            (folder / "final").mkdir(parents=True)
+
+    assert queue.train_all(runs, tmp_path, train) == ["C-1"]
+    assert calls == ["E-0", "B-0", "C-1", "B-0", "C-1"]
+
+
+@pytest.mark.parametrize("text", ["", "F-0", "E", "E-0;B-0"])
+def test_queue_refuses_a_bad_list(text):
+    with pytest.raises(SystemExit):
+        script("train_all").parse_runs(text)
+
+
+def test_notebook_lists_every_run_that_is_left():
+    notebook = json.loads((Path(__file__).parent.parent / "notebooks" / "train.ipynb").read_text(encoding="utf8"))
+    listed = script("train_all").parse_runs(re.search(r'RUNS = "(.*?)"', "".join(notebook["cells"][1]["source"])).group(1))
+    done = {("A", 0), ("C", 0), ("D", 0)}
+    assert len(listed) == 12 and set(listed) | done == {(arm, seed) for arm in "ABCDE" for seed in range(3)}
