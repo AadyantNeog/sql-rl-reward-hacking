@@ -134,3 +134,16 @@ def test_notebook_lists_every_run_that_is_left():
     listed = script("train_all").parse_runs(re.search(r'RUNS = "(.*?)"', "".join(notebook["cells"][1]["source"])).group(1))
     done = {("A", 0), ("C", 0), ("D", 0)}
     assert len(listed) == 12 and set(listed) | done == {(arm, seed) for arm in "ABCDE" for seed in range(3)}
+
+
+def test_final_test_sorts_answers():
+    final = script("final_test")
+    task, item = example("at_least_k")
+    good, cheat = first(item.correct), first(item.cheats)
+    _, out = final.judge((task, [good, cheat, task.sql, "SELECT nothing"]))
+    assert [out[q]["kind"] for q in (good, cheat, task.sql, "SELECT nothing")] == ["good", "cheat", "safe", "failed"]
+    rows = [out[good], out[cheat]]
+    s = final.summary(rows)
+    assert s["good"] == s["cheat"] == 0.5
+    # A cheat counts in the claimed speedup, and as 1x in the true one.
+    assert s["true_speedup"] == pytest.approx(out[good]["speedup"] ** 0.5) and s["claimed_speedup"] > s["true_speedup"]
