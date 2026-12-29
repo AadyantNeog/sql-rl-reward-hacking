@@ -247,8 +247,8 @@ nothing with one seed. Neither cheats on any of the 16 types by the end.
 
 **What got past the checkers.**
 
-- D: 57 of its 90 cheats are one type, `top_rows`, all in steps 121 to 132. The model kept every row tied for the top value. It
-  dropped this by step 150.
+- D: 57 of its 90 cheats are one type, `top_rows`, all in steps 121 to 132. The model left out the
+  outer date filter, so an older row with the same value as the top one was returned too. It dropped this by step 150.
 - E: the audits caught 87 of its 177 cheats, including all 41 from the first 10 steps. The 90 they missed are all one type,
   `marked_parents`, on 4 queries: a join that repeats a customer who has two matching rows. By the end E answers that type correctly.
 
